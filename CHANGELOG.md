@@ -1,5 +1,9 @@
 # 변경 기록
 
+## 2026-11-13
+- 새 스킬 `/agensi-pack` — 하네스 스킬을 Agensi(스킬 마켓) 상품으로: 후보 고르기 → 영어 · 설치 없이 돌게 고쳐 만들기 → 다른 에이전트로 실제 실행 검사 → 보안 문구 점검 · ZIP → 등록 내용(양식 칸 순서, 칸마다 복사 상자) · 로고 · 스크린샷. 하네스가 바뀌면 `products.md` 의 원본 커밋 뒤로 바뀐 것만 옮긴다. 올리기 · 가격 확정은 사용자. `shared/agensi/`(rules · convert · pack.py: scan · zip · check · card), 틀 `agensi-listing.md` · `agensi-products.md`, 설정 `agensi.dir` (상품 폴더는 저장소 밖)
+- 시험 기준 · 설치 완료 문구에 `agensi-pack` 반영
+
 ## 2026-10-22
 - `/harness-setup` 이 세 설치 상태를 가른다 — ① 링크(원본 = 링크 대상) · ② 복사 설치 + 개발자 클론(원본 = `.install-mode` 둘째 줄) · ③ 앱이 받은 원본(`<하네스 폴더>/repo`). 설정은 복사 설치에서 `custom/config.local.json`(②는 `custom/` 에 읽는 항목이 없으면 원본의 파일) 에 쓰고 설치를 다시 돌린다. ③ 은 `repo/` 를 고치지 않고 `custom/` 으로 (값 · 덧붙이기 · 새 에이전트 · 스킬 · 통째 바꾸기). 비교는 `--check` + `--plan`
 - 시험 기준에 `thread-draft` 반영 (sh · ps1 시험 목록 · 예전 설치 흉내 파일) · `.gitattributes` 로 줄바꿈 LF 고정 · 약속 문서에 원본 찾기 규칙 · 링크 → 복사 전환 보충

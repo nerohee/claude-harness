@@ -24,7 +24,7 @@ effort: high
    | ③ 앱이 받은 원본(`repo/`) | 앱 사용자 | `custom/config.local.json` (없으면 만든다) | `repo/` 는 고치지 않는다 — `custom/` (B 절 "③ 이면") |
 
 2. 원본의 `README.md`, `CHANGELOG.md`, `config.example.json` 을 읽는다 (③ 은 읽기만). **현재 설정**은 설정 자리 → (②③) 원본의 `config.local.json` → 설치본 `<설정 폴더>/harness/config.local.json` 순으로 처음 있는 것을 읽는다 (설치가 복사본에 넣는 순서와 같다). 설치본에만 있으면 그 값을 바탕으로 하고 A 절에서 설정 자리로 옮긴다.
-3. 설치 상태를 확인한다 — `<설정 폴더>/skills/{web-full,web-lite,desktop-app,thread-draft,harness-resume,harness-setup}`, `<설정 폴더>/agents/harness-*.md` (designer · builder-ui · builder-system · tester · helper · reviewer).
+3. 설치 상태를 확인한다 — `<설정 폴더>/skills/{web-full,web-lite,desktop-app,thread-draft,agensi-pack,harness-resume,harness-setup}`, `<설정 폴더>/agents/harness-*.md` (designer · builder-ui · builder-system · tester · helper · reviewer).
    - **설치된 것이 원본과 같은지 비교한다** — 작업자는 공통 규칙과 합쳐 복사하고, 복사 설치(②③)는 스킬 · `shared/` 도 복사본이라 원본만 고치면 예전 것이 계속 쓰인다. 둘 다 읽기만 한다.
      ```bash
      bash <원본>/install.sh --check   # 작업자만. Windows: powershell -NoProfile -ExecutionPolicy Bypass -File <원본>\install.ps1 -Check
@@ -44,6 +44,7 @@ effort: high
 | `docsDir` | 프로젝트 문서 폴더 | `docs` |
 | `commitPolicy` | `propose-only`(커밋은 내가) / `agent-commits`(푸시만 내가) | `propose-only` |
 | `threads.dir` | 스레드 글 초안을 모을 계정 폴더 (`/thread-draft`). 안 쓰면 비워 둔다 | 비움 |
+| `agensi.dir` | Agensi 상품을 모을 폴더 (`/agensi-pack`) — 하네스 저장소 밖에. 안 쓰면 비워 둔다 | 비움 |
 
 답을 받아 위 표(먼저 파악하기)의 **설정 자리**에 `config.local.json` 을 쓴다. ①② 원본 폴더의 파일은 git 에 올라가지 않는다(개인 경로라서). Vault 경로를 받았으면 그 폴더가 실제로 있는지 확인한다.
 
@@ -65,6 +66,7 @@ effort: high
    | 개념 노트 | `shared/knowledge-capture.md` |
    | 데스크톱 앱 — 질문 · 기술(Tauri) · 디자인 · 시험 | `shared/desktop/*.md` |
    | 스레드 글 초안 — 글쓰기 · 거르기 · 이미지 | `shared/threads/*.md`, `skills/thread-draft/SKILL.md` · 계정 폴더는 `config` 의 `threads.dir` (말투 `voice.md` 는 계정 폴더에 — 저장소에 두지 않는다) |
+   | Agensi 상품 — 마켓 규칙 · 고쳐 만드는 법 · 점검 스크립트 | `shared/agensi/*`, `skills/agensi-pack/SKILL.md` · 상품 폴더는 `config` 의 `agensi.dir` (상품은 저장소에 두지 않는다) |
    | 문서 틀 | `shared/templates/*.md` |
    | 스킬별 단계 | `skills/<이름>/SKILL.md` |
    | 작업자 — 성격 · 모델 · 맡는 일 · 공통 규칙 · 추가 · 빼기 | **C 절** |
