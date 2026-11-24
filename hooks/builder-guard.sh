@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 작업자 에이전트(harness-*) 전용 PreToolUse 가드 — 에이전트 앞머리 hooks 에서 부른다.
-# 막는 것: git 커밋 · 푸시 · 이력 · 브랜치 조작, 배포 · 공개 설정 명령, 앱 서명 · 릴리스, .env · 서명 키 파일 만들기 · 고치기 (.env.example 같은 예시 파일은 허용).
+# 막는 것: git 커밋 · 푸시 · 이력 · 브랜치 조작, 배포 · 공개 설정 명령(모바일 EAS 빌드 · 제출 · 업데이트, Supabase 배포 포함), 앱 서명 · 릴리스, .env · 서명 키 파일 만들기 · 고치기 (.env.example 같은 예시 파일은 허용).
 # 막으면 exit 2 + stderr — 작업자는 이유를 보고 멈춰서 보고한다. jq 없이 bash · grep · sed 만 쓴다 (macOS 기본 bash 3.2 · BSD 도구, Windows Git Bash 에서도 돈다).
 
 INPUT="$(cat)"
@@ -14,9 +14,9 @@ block() {
   exit 2
 }
 
-is_key_file() {  # 서명 키 · 인증서 (*.key, *.pfx, *.p12, *.p8)
+is_key_file() {  # 서명 키 · 인증서 (*.key, *.pfx, *.p12, *.p8, Android 키 저장소 *.jks · *.keystore, iOS 프로필 *.mobileprovision)
   case "${1##*/}" in
-    *.key|*.pfx|*.p12|*.p8) return 0 ;;
+    *.key|*.pfx|*.p12|*.p8|*.jks|*.keystore|*.mobileprovision) return 0 ;;
   esac
   return 1
 }
@@ -42,7 +42,7 @@ case "$TOOL" in
     if printf '%s' "$CMD" | grep -Eq "${GIT}(branch[[:space:]]+(-[dDmMcC]|--delete|--move|--copy)|checkout[[:space:]]+(-b|-B|--orphan)|switch[[:space:]]+(-c|-C|--create|--orphan))"; then
       block "git 브랜치 조작"
     fi
-    if printf '%s' "$CMD" | grep -Eq '(^|[^[:alnum:]_-])(vercel([[:space:]].*)?([[:space:]]--prod|[[:space:]]deploy)|netlify[[:space:]]+deploy|wrangler[[:space:]]+(deploy|publish|pages[[:space:]]+deploy)|firebase[[:space:]]+deploy|fly[[:space:]]+deploy|(npm|pnpm|yarn|bun)[[:space:]]+publish|gh[[:space:]]+(repo[[:space:]]+(edit|create|delete|rename|archive)|release[[:space:]]+(create|upload|edit)|pr[[:space:]]+merge|workflow[[:space:]]+run)|cargo[[:space:]]+publish)([[:space:]]|$)'; then
+    if printf '%s' "$CMD" | grep -Eq '(^|[^[:alnum:]_-])(vercel([[:space:]].*)?([[:space:]]--prod|[[:space:]]deploy)|netlify[[:space:]]+deploy|wrangler[[:space:]]+(deploy|publish|pages[[:space:]]+deploy)|firebase[[:space:]]+deploy|fly[[:space:]]+deploy|(npm|pnpm|yarn|bun)[[:space:]]+publish|gh[[:space:]]+(repo[[:space:]]+(edit|create|delete|rename|archive)|release[[:space:]]+(create|upload|edit)|pr[[:space:]]+merge|workflow[[:space:]]+run)|cargo[[:space:]]+publish|eas(-cli)?[[:space:]]+(build|submit|update|credentials|workflow:run)|supabase[[:space:]]+(db[[:space:]]+(push|reset)|functions[[:space:]]+deploy|secrets[[:space:]]+(set|unset)))([[:space:]]|$)'; then
       block "배포 · 저장소 설정 변경"
     fi
     if printf '%s' "$CMD" | grep -Eq '(^|[^[:alnum:]_-])(tauri[[:space:]]+signer|signtool(\.exe)?[[:space:]]+sign|codesign|xcrun[[:space:]]+(notarytool|stapler))([[:space:]]|$)'; then
