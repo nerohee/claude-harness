@@ -1,4 +1,4 @@
-# 개념 노트 (web-full · desktop-app)
+# 개념 노트 (web-full · desktop-app · mobile-app)
 
 작업 중 사용자가 기술 개념을 묻거나("색인이 뭐야?"), 제작자가 결정을 설명하며 개념을 풀어 준 경우, 그 개념을 **Vault 의 Raw Import 에 설명 노트로 남긴다.** 나중에 사용자가 지식화 배치로 정식 노트로 옮긴다.
 

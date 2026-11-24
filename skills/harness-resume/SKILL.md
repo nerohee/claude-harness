@@ -1,6 +1,6 @@
 ---
 name: harness-resume
-description: claude-harness(web-full · web-lite · desktop-app)로 진행하던 프로젝트를 끊긴 곳에서 이어 간다 — 토큰 · 사용량 한도로 멈춘 뒤, 새 세션에서, 대화가 요약된 뒤. docs/02-development/handoff.md 를 읽고 어느 스킬의 어느 단계였는지, 작업자가 어디까지 했는지 확인한 뒤 다음 할 일을 보고하고 승인을 기다린다. 사용자가 /harness-resume 으로 부를 때만 쓴다.
+description: claude-harness(web-full · web-lite · desktop-app · mobile-app)로 진행하던 프로젝트를 끊긴 곳에서 이어 간다 — 토큰 · 사용량 한도로 멈춘 뒤, 새 세션에서, 대화가 요약된 뒤. docs/02-development/handoff.md 를 읽고 어느 스킬의 어느 단계였는지, 작업자가 어디까지 했는지 확인한 뒤 다음 할 일을 보고하고 승인을 기다린다. 사용자가 /harness-resume 으로 부를 때만 쓴다.
 argument-hint: "[프로젝트 폴더 (비우면 지금 폴더)]"
 disable-model-invocation: true
 model: opus

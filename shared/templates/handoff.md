@@ -2,7 +2,7 @@
 
 > 메인 대화가 덮어쓴다 — 작업을 맡기기 **직전**, 작업자가 돌아온 직후, 사용자 답을 기다릴 때, 단계가 끝날 때. 새 세션은 `/harness-resume` 으로 이 파일부터 읽는다 (workflow §8).
 
-- 스킬: `<web-full | web-lite | desktop-app>`
+- 스킬: `<web-full | web-lite | desktop-app | mobile-app>`
 - 요구사항: `<경로>`
 - 저장소: `<경로>` (여럿이면 모두)
 - 지금 단계: <P2 — 목록 화면> (`dev-plan.md`)

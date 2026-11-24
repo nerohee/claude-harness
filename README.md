@@ -1,6 +1,6 @@
 # claude-harness
 
-요구사항 마크다운 하나로 웹과 데스크톱 앱을 만들어 가는 Claude Code 하네스입니다. **질문하고 → 계획을 세우고 → 단계마다 검수를 받으며** 만듭니다.
+요구사항 마크다운 하나로 웹 · 데스크톱 · 모바일 앱을 만들어 가는 Claude Code 하네스입니다. **질문하고 → 계획을 세우고 → 단계마다 검수를 받으며** 만듭니다.
 
 - 계획 · 질문 · 최종 검수: 메인 대화 (Opus · high) — 오케스트레이터
 - 디자인 · 구현 · 시험 · 점검: 작업자 에이전트 6종
@@ -12,7 +12,9 @@
 | `/web-full [요구사항.md]` | 제대로 된 웹사이트 | 개발 + 디자인, 깊게 | 남김 |
 | `/web-lite [요구사항.md]` | 핵심 기능 하나 · 랜딩 페이지 | 꼭 필요한 것만 | 남기지 않음 |
 | `/desktop-app [요구사항.md]` | 데스크톱 앱 (Tauri 2) — 규모는 요구사항에 맞춰 | 요구사항에 맞게 | 남김 |
+| `/mobile-app [요구사항.md]` | Android · iOS 앱 (Expo) — macOS · Windows 어느 쪽에서도 개발, 내부 배포 · 스토어 출시까지 | 요구사항에 맞게 | 남김 |
 | `/thread-draft [날짜]` | 작업 일지로 스레드 글 초안 — 내 말투 · 이미지 추천 · 공개 전 거르기 (게시는 직접) | 이야깃거리 고르기 | - |
+| `/shorts-essay [영상 id]` | 음악 에세이 Shorts 한 편 — 싱크 → 문구 → 그림 → 렌더 → 앱 테스트 → 캡션 (업로드는 직접) | 단계마다 승인 | - |
 | `/agensi-pack [새로 · 업데이트 · 상품]` | 하네스 스킬을 Agensi(스킬 마켓) 상품으로 — 고쳐 만들기 · 검사 · ZIP · 등록 내용 (올리기는 직접) | 만들 상품 · 가격 | - |
 | `/harness-resume [프로젝트 폴더]` | 끊긴 작업 이어 하기 (토큰 · 사용량 한도, 새 세션) | - | - |
 | `/harness-setup [바꿀 것]` | 하네스 자체 설정 · 수정 | 원하는 변경 | - |
@@ -123,6 +125,7 @@ powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu-24.04\home\<사�
 - 설정(`config.local.json`)은 WSL 과 같은 파일을 씁니다. Vault 경로는 환경에 맞게 바꿔 씁니다 (`/mnt/c/…` ↔ `C:/…`).
 - 작업자 가드 hook 은 bash 로 돌아서 Git Bash 가 있어야 합니다.
 - Windows 용 데스크톱 앱(`/desktop-app`)은 Windows 쪽에서 만드는 것을 권장합니다 — WSL 에서는 화면이 실제와 다르게 보이고 Windows 설치본을 만들 수 없습니다 (`shared/desktop/stack.md`).
+- 모바일 앱(`/mobile-app`)도 Windows 쪽에서 만드는 것을 권장합니다 — WSL 은 Android 에뮬레이터 · USB 기기 연결이 번거롭습니다. Windows 에서는 iOS 시뮬레이터가 없어서 iOS 는 EAS(클라우드) 빌드를 iPhone 에 깔아 확인합니다 (`shared/mobile/stack.md`).
 - 지우기: 같은 명령 끝에 `-Uninstall`
 - 옵션은 `install.sh` 와 같은 이름입니다 (`--plan` ↔ `-Plan`, `--check` ↔ `-Check`, `--backups` ↔ `-Backups`, `--restore <번호>` ↔ `-Restore <번호>`, `--json` ↔ `-Json`, `--origin-hash` ↔ `-OriginHash`). 내 수정 · 백업 · JSON 도 같습니다.
 - 내 수정이 있으면 링크가 되는 PC 에서도 복사로 설치합니다 (원본 + 내 수정을 합친 것).
@@ -130,7 +133,7 @@ powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu-24.04\home\<사�
 ## 구조
 
 ```
-skills/            web-full · web-lite · desktop-app · thread-draft · agensi-pack · harness-resume · harness-setup
+skills/            web-full · web-lite · desktop-app · mobile-app · thread-draft · shorts-essay · agensi-pack · harness-resume · harness-setup
 agents/            작업자 정의 — install.sh · install.ps1 이 공통 규칙과 합쳐 ~/.claude/agents 로 복사
   _common/           rules.md (공통 규칙) · hooks.yml (가드 hook) · template.md (새 작업자 틀)
 hooks/             builder-guard.sh — 작업자 가드 (git · 배포 · 서명 · .env)
@@ -139,8 +142,9 @@ shared/
   questions-dev.md     개발 질문 (full / lite)
   questions-design.md  디자인 — 비전문가에게 묻는 법, 제작자가 정하는 것
   delegation.md        작업자 표 · 담당 정하기 · 작업 지시서 · 검수
-  knowledge-capture.md 개념 노트 (web-full · desktop-app)
+  knowledge-capture.md 개념 노트 (web-full · desktop-app · mobile-app)
   desktop/             데스크톱 앱 — 질문 · 기술(Tauri 2) · 디자인 · 시험
+  mobile/              모바일 앱 — 질문 · 기술(Expo · EAS, macOS · Windows) · 디자인 · 시험
   threads/             스레드 글 — 글쓰기 · 공개 전 거르기 · 이미지 고르기 · 말투 틀
   agensi/              Agensi 상품 — 마켓 규칙 · 고쳐 만드는 법 · 점검 · ZIP 스크립트(pack.py)
   templates/           docs 문서 틀
